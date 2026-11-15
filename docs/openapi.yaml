@@ -1,0 +1,114 @@
+openapi: 3.0.1
+info: 
+ title: Todo List Api
+ description: |
+   Todo List Api allows users to:
+   - create todos
+   - view todos
+   - update todos
+   - delete todos
+ version: 1.0.0
+ contact:
+   name: API support Team
+   email: support@gmail.com
+   url: /support 
+servers:
+ - url: http://localhost:5000/
+   description: Local development servers
+tags:
+  - name: Todos
+    description: operations related to todo management
+paths:
+ /todos:
+   get:
+     tags: 
+      - Todos
+     summary: get all todos
+     responses:
+       "200":
+         description: success
+   post:
+     tags:
+       - Todos
+     summary: Create a Todo
+     responses:
+       "201":
+         description: Todo Created successfully
+         content:
+           application/json:
+             schema:
+               type: object
+               properties:
+                 success:
+                   type: boolean
+                 message:
+                  type: string
+                 data:
+                   type: object
+                   properties:
+                      title:
+                        type: string
+                      description:
+                        type: string
+                      status:
+                        type: string
+                      priority:
+                        type: string
+             example:
+               success: true
+               message: Todo Created successfully
+               data:
+                 title: learning node.js
+             
+       "409":
+         description: Todo already exists
+ /todos/{todoId}:
+   get:
+     tags:
+       - Todos
+     summary: Get a todo by todoId
+     parameters:
+       - name: todoId
+         in: path
+         required: true
+         description: unique identifier of the todo
+         schema:
+           type: string
+     responses:
+       "200":
+         description: Get todo by id
+         content:
+           application/json:
+             schema:
+               type: object
+               properties:
+                 success: 
+                  type: boolean
+                 data:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    description: 
+                     type: string
+                    status:
+                      type: string
+             example:
+               success: true,
+               data:
+                 title: Learn node.js,
+                 status: pending
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+
+
+
+
+
+ 
