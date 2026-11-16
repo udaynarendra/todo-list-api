@@ -1,0 +1,13 @@
+description: Authentication is required or the provided credentials are invalid.
+
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        success:
+          type: string
+          example: failed
+        message:
+          type: string
+          example: Authentication required.
