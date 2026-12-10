@@ -1,0 +1,421 @@
+openapi: 3.1.0
+info:
+  title: Todo List Api
+  description: |
+    Todo List Api allows users to:
+    - create todos
+    - view todos
+    - update todos
+    - delete todos
+  version: 1.0.0
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+  contact:
+    name: API support Team
+    email: support@gmail.com
+    url: /support
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Local development servers
+security:
+  - bearerAuth: []
+tags:
+  - name: Todos
+    description: operations related to todo management
+  - name: Authentication
+    description: User registration and Authentication
+  - name: Users
+    description: User profile operations
+paths:
+  /todos:
+    get:
+      summary: Get all todos
+      operationId: getAllTodos
+      tags:
+        - Todos
+      parameters:
+        - name: search
+          in: query
+          required: false
+          description: search todo by its title
+          schema:
+            type: string
+            example: node.js
+        - name: status
+          in: query
+          required: false
+          description: filter todo by its status
+          schema:
+            type: string
+            enum:
+              - pending
+              - in-progess
+              - completed
+            example: pending
+        - name: priority
+          in: query
+          required: false
+          description: filter todo by its priority
+          schema:
+            type: string
+            enum:
+              - low
+              - medium
+              - high
+        - name: ispinned
+          in: query
+          required: false
+          description: filter todos by its ispinned
+          schema:
+            type: boolean
+            example: false
+        - name: page
+          in: query
+          required: false
+          description: page number
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          description: Number of todos per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      responses:
+        '200':
+          description: todo fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: todo fetched successfully
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id:
+                          type: string
+                          example: '1234'
+                        title:
+                          type: string
+                          example: learning node.js
+                        description:
+                          type: string
+                          example: learning node.js
+                        status:
+                          type: string
+                          enum:
+                            - pending
+                            - in-progess
+                            - completed
+                          example: pending
+                        priority:
+                          type: string
+                          enum:
+                            - low
+                            - medium
+                            - high
+                          example: low
+                        dueDate:
+                          type:
+                            - string
+                            - 'null'
+                          format: date-time
+                        ispinned:
+                          type: boolean
+                          example: false
+                  pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                        minimum: 1
+                        default: 1
+                      limit:
+                        type: integer
+                        minimum: 1
+                        maximum: 100
+                        default: 10
+                      total:
+                        type: integer
+                        example: 10
+                      totalPages:
+                        type: integer
+                        example: 5
+                      hasNextPage:
+                        type: boolean
+                        example: true
+                      hasPreviousPage:
+                        type: boolean
+                        example: true
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Todos
+      summary: create a todo
+      operationId: createTodo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: learning node.js
+                description:
+                  type: string
+                  example: learning node.js
+                priority:
+                  type: string
+                  enum:
+                    - low
+                    - medium
+                    - high
+                  example: low
+      responses:
+        '201':
+          description: Todo Created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: todo created succcessfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+  /todos/{id}:
+    get:
+      tags:
+        - Todos
+      summary: Get todo by its id
+      description: Get Todo by id
+      operationId: getTodoById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: a unique idenfier of the Todo
+          schema:
+            type: string
+            example: 6a12dc
+      responses:
+        '200':
+          description: Data Retrieved Successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _id:
+                    type: string
+                    example: 6a12dc
+                  title:
+                    type: string
+                    example: learning node.js
+                  description:
+                    type: string
+                    example: learning node.js
+                  status:
+                    type: string
+                    enum:
+                      - pending
+                      - in-progess
+                      - completed
+                    default: pending
+                  priority:
+                    type: string
+                    enum:
+                      - low
+                      - medium
+                      - high
+                  dueDate:
+                    type:
+                      - string
+                      - 'null'
+                    format: date-time
+                  ispinned:
+                    type: boolean
+                    example: true
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Todos
+      summary: Delete Todo by its id
+      description: todo deletion
+      operationId: deleteTodoById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: a unique idenfier of the Todo
+          schema:
+            type: string
+            example: 6a12dc
+      responses:
+        '204':
+          description: Todo deleted succcessful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Todo deleted successful
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    patch:
+      tags:
+        - Todos
+      summary: update todo by its id
+      description: update todo by its id
+      operationId: updateTodo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: a unique idenfier of the Todo
+          schema:
+            type: string
+            example: 6a12dc
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum:
+                    - pending
+                    - in-progess
+                    - completed
+                  example: pending
+                priority:
+                  type: string
+                  enum:
+                    - low
+                    - medium
+                    - high
+                  example: low
+                dueDate:
+                  type:
+                    - string
+                    - 'null'
+                  format: date-time
+                ispinned:
+                  type: boolean
+                  example: true
+      responses:
+        '200':
+          description: Updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Updated successfully
+                  data:
+                    type: object
+                    properties:
+                      _id:
+                        type: string
+                        example: 6a12dc
+                      title:
+                        type: string
+                        example: learning node.js
+                      description:
+                        type: string
+                        example: learning node.js
+                      status:
+                        type: string
+                        enum:
+                          - pending
+                          - in-progess
+                          - completed
+                        example: pending
+                      priority:
+                        type: string
+                        enum:
+                          - low
+                          - medium
+                          - high
+                        default: low
+                      dueDate:
+                        type:
+                          - string
+                          - 'null'
+                        format: date-time
+                      ispinned:
+                        type: boolean
+                        example: true
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    unauthorized:
+      description: Authentication is required or the provided credentials are invalid.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: string
+                example: failed
+              message:
+                type: string
+                example: Authentication required.
+    not-found:
+      description: Todo not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: string
+                example: failed
+              message:
+                type: string
+                example: Todo not found

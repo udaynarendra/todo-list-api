@@ -1,0 +1,48 @@
+openapi: 3.1.0
+info: 
+ title: Todo List Api
+ description: |
+   Todo List Api allows users to:
+   - create todos
+   - view todos
+   - update todos
+   - delete todos
+ version: 1.0.0
+ license:
+   name: MIT
+   url: https://opensource.org/license/mit
+ contact:
+   name: API support Team
+   email: support@gmail.com
+   url: /support
+servers:
+ - url: http://localhost:5000/api/v1
+   description: Local development servers
+tags:
+  - name: Todos
+    description: operations related to todo management
+  - name: Authentication
+    description: User registration and Authentication
+  - name: Users
+    description: User profile operations
+paths:
+ /todos:
+   $ref: './paths/todos.yaml'
+ /todos/{id}:
+   $ref: './paths/todo-by-id.yaml'
+    
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+
+
+
+
+
+
+ 

@@ -1,0 +1,175 @@
+get:
+  summary: Get all todos
+  operationId: getAllTodos
+  tags:
+    - Todos
+  parameters:
+    - name: search
+      in: query
+      required: false
+      description: search todo by its title
+      schema:
+        type: string
+        example: node.js
+    - name: status
+      in: query
+      required: false
+      description: filter todo by its status
+      schema:
+        type: string
+        enum:
+          - pending
+          - in-progess
+          - completed
+        example: pending
+    - name: priority
+      in: query
+      required: false
+      description: filter todo by its priority
+      schema:
+        type: string
+        enum:
+          - low
+          - medium
+          - high
+    - name: ispinned
+      in: query
+      required: false
+      description: filter todos by its ispinned
+      schema:
+        type: boolean
+        example: false
+    - name: page
+      in: query
+      required: false
+      description: page number
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      required: false
+      description: Number of todos per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+  responses:
+    "200":
+      description: todo fetched successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: string
+                example: success
+              message:
+                type: string
+                example: todo fetched successfully
+              data:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    _id:
+                      type: string
+                      example: "1234"
+                    title:
+                      type: string
+                      example: learning node.js
+                    description:
+                      type: string
+                      example: learning node.js
+                    status:
+                      type: string
+                      enum:
+                        - pending
+                        - in-progess
+                        - completed
+                      example: pending
+                    priority:
+                      type: string
+                      enum:
+                        - low
+                        - medium
+                        - high
+                      example: low
+                    dueDate:
+                      type:
+                        - string
+                        - "null"
+                      format: date-time
+                    ispinned:
+                      type: boolean
+                      example: false
+              pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                        minimum: 1
+                        default: 1
+                      limit:
+                        type: integer
+                        minimum: 1
+                        maximum: 100
+                        default: 10
+                      total:
+                        type: integer
+                        example: 10
+                      totalPages:
+                        type: integer
+                        example: 5
+                      hasNextPage:
+                        type: boolean
+                        example: true
+                      hasPreviousPage:
+                        type: boolean
+                        example: true
+    "401":
+      $ref: '../responses/unauthorized.yaml'
+post:
+  tags:
+    - Todos
+  summary: create a todo
+  operationId: createTodo
+  requestBody:
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            title:
+              type: string
+              example: learning node.js
+            description: 
+              type: string
+              example: learning node.js
+            priority:
+              type: string
+              enum:
+                - low
+                - medium
+                - high
+              example: low
+  responses:
+    "201":
+      description: Todo Created successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: string
+                example: success
+              message:
+                type: string
+                example: todo created succcessfully
+    "401":
+      $ref: '../responses/unauthorized.yaml'
+  

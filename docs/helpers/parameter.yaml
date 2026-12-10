@@ -1,0 +1,8 @@
+
+- name: id
+  in: path
+  required: true
+  description: a unique idenfier of the Todo
+  schema:
+    type: string
+    example: 6a12dc

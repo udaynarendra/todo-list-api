@@ -1,0 +1,172 @@
+get:
+  tags:
+    - Todos
+  summary: Get todo by its id
+  description: Get Todo by id
+  operationId: getTodoById
+  parameters:
+    $ref: '../helpers/parameter.yaml'
+  responses:
+    "200":
+      description: Data Retrieved Successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              _id:
+                type: string
+                example: 6a12dc
+              title:
+                type: string
+                example: learning node.js
+              description:
+                type: string
+                example: learning node.js
+              status:
+                type: string
+                enum:
+                  - pending
+                  - in-progess
+                  - completed
+                default: pending
+              priority: 
+                type: string
+                enum:
+                  - low
+                  - medium
+                  - high
+              dueDate:
+                  type:
+                    - string
+                    - "null"
+                  format: date-time
+              ispinned:
+                  type: boolean
+                  example: true
+    "401":
+        $ref: '../responses/unauthorized.yaml'
+    "404":
+      $ref: '../responses/not-found.yaml'
+delete:
+  tags:
+    - Todos
+  summary: Delete Todo by its id
+  description: todo deletion
+  operationId: deleteTodoById
+  parameters:
+    $ref: '../helpers/parameter.yaml'
+  responses:
+    "401":
+      $ref: '../responses/unauthorized.yaml'
+    "404":
+      $ref: '../responses/not-found.yaml'
+    "204":
+      description: Todo deleted succcessful
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: string
+                example: success
+              message:
+                type: string
+                example: Todo deleted successful
+patch:
+  tags:
+    - Todos
+  summary: update todo by its id
+  description: update todo by its id
+  operationId: updateTodo
+  parameters:
+    $ref: '../helpers/parameter.yaml'
+  requestBody:
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              enum:
+                - pending
+                - in-progess
+                - completed
+              example: pending
+            priority:
+              type: string
+              enum:
+                - low
+                - medium
+                - high
+              example: low
+            dueDate:
+              type:
+                - string
+                - "null"
+              format: date-time
+            ispinned:
+              type: boolean
+              example: true
+  responses:
+    "200":
+      description: Updated successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: string
+                example: success
+              message:
+                type: string
+                example: Updated successfully
+              data:
+                  type: object
+                  properties:
+                    _id: 
+                      type: string
+                      example: "6a12dc"
+                    title:
+                      type: string
+                      example: learning node.js
+                    description:
+                      type: string
+                      example: learning node.js
+                    status:
+                      type: string
+                      enum:
+                        - pending
+                        - in-progess
+                        - completed
+                      example: pending
+                    priority:
+                      type: string
+                      enum:
+                       - low
+                       - medium
+                       - high
+                      default: low
+                    dueDate:
+                      type:
+                       - string
+                       - "null"
+                      format: date-time
+                    ispinned:
+                      type: boolean
+                      example: true
+    "401":
+      $ref: '../responses/unauthorized.yaml'
+    "404":
+      $ref: '../responses/not-found.yaml'
+
+              
+                  
+              
+            
+
+    
+

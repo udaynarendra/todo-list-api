@@ -1,0 +1,13 @@
+description: Todo not found
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        success:
+          type: string
+          example: failed
+        message:
+          type: string
+          example: Todo not found
+        
